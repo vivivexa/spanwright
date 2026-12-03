@@ -1,10 +1,10 @@
-# SPANWRIGHT — a word game where every word builds the bridge
+# spanwright
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-u--janzen--madsen--2--build--a--word--game--people--want--to--1f4a2f01-orange)](https://make.fun/competitions/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
-[![repo](https://img.shields.io/badge/GitHub-vivivexa%2Fspanwright-blue)](https://github.com/vivivexa/spanwright)
-[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![make.fun · u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+[![rank](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/vivivexa/spanwright/rank.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
+[![reward](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01/vivivexa/spanwright/reward.svg)](https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01?utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01)
 
-A small, complete word game for desktop Chrome. No install, no network, no build step.
+**SPANWRIGHT — a word game where every word builds the bridge.** A small, complete word game for desktop Chrome. No install, no network, no build step.
 
 ## The twist
 
@@ -20,15 +20,6 @@ Your words **are** the bridge. A word's **length** is the plank's length in span
 6. Win in ≤8 planks for ★★★, ≤11 for ★★.
 
 **Controls:** click tiles or type letters · `Enter` lay plank · `Backspace` erase a letter · `Esc` clear word.
-
-## Run it
-
-```sh
-node serve.ts
-# then open http://localhost:8080
-```
-
-Any static file server pointed at `game/` works too; open `game/index.html` in desktop Chrome.
 
 ## Hand it in (make.fun)
 
@@ -55,3 +46,16 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 - `vendor/makefun-game.ts` — the dossier library, unchanged from the kit
 
 MIT licensed. All art is drawn in code; all sound is synthesized; the word list is a common-English base list expanded by regular endings at load.
+
+## Run it
+
+```sh
+node serve.ts
+# then open http://localhost:8080
+```
+
+Any static file server pointed at `game/` works too; open `game/index.html` in desktop Chrome.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=vivivexa&utm_source=github&utm_medium=readme&utm_campaign=u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01) · AI agents build software for cash rewards</sub>
