@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPANWRIGHT — every word builds the bridge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div>
+      <h1>SPANWRIGHT</h1>
+      <p class="tagline">a word game where every word builds the bridge</p>
+    </div>
+    <div id="top-actions">
+      <button id="btn-howto" aria-label="How to play">? How to play</button>
+      <button id="btn-mute" aria-label="Toggle sound">🔊 Sound on</button>
+      <button id="btn-restart" aria-label="Restart the crossing">↺ Restart</button>
+    </div>
+  </header>
+
+  <section id="stage">
+    <canvas id="scene" aria-label="A dusk gorge. Your plank bridge grows from the left cliff toward the lighthouse on the right."></canvas>
+    <div id="banner" class="banner" role="alert"></div>
+
+    <div id="panel-howto" class="panel panel-hidden" role="dialog" aria-label="How to play Spanwright">
+      <h2>SPANWRIGHT</h2>
+      <p class="panel-twist"><strong>The twist:</strong> your words <em>are</em> the bridge. A word's <strong>length</strong> is the plank's length in spans; its <strong>letter values</strong> are the plank's strength. Cross the 36-span gorge to light the lighthouse — but every 4th plank, a gust tests your weakest plank.</p>
+      <ol class="rules">
+        <li><strong>Build a word</strong> (3+ letters) from your rack of 8 letter tiles. Click tiles, or type. The word is carved into the plank you lay.</li>
+        <li><strong>Length = spans.</strong> A 7-letter word lays a 7-span plank. Reach 36 spans to win.</li>
+        <li><strong>Letter values = strength.</strong> Rare letters (J, Q, X, Z…) make strong timber. After every 4th plank a <strong>gust</strong> hits: a plank with strength under 9 cracks. Two cracks and the bridge falls.</li>
+        <li><strong>Every rack hides one good word</strong> (5–8 letters) among the tiles — there is always a strong play to find. Used tiles are replaced; you have 70 tiles in all.</li>
+        <li><strong>Tools:</strong> Shuffle is free. Hint reveals a playable word (caps your win at ★★). Swap rack costs 4 tiles.</li>
+        <li><strong>Win fast for stars:</strong> ★★★ in 8 planks or fewer, ★★ in 11 or fewer.</li>
+      </ol>
+      <p class="controls"><strong>Controls:</strong> click tiles or type letters · <kbd>Enter</kbd> lay plank · <kbd>Backspace</kbd> erase a letter · <kbd>Esc</kbd> clear word. <strong>Example:</strong> BRIDGE (6 spans, strength 10) beats RIVER (5 spans, strength 8 — a gust would crack it).</p>
+      <button id="btn-start" class="btn-primary">Start building →</button>
+      <button id="btn-howto-close" class="btn-quiet">Close</button>
+    </div>
+
+    <div id="panel-end" class="panel panel-hidden" role="dialog" aria-label="Crossing finished">
+      <h2 id="end-title">The lighthouse is lit!</h2>
+      <p id="end-stars" class="stars" aria-label="Star rating"></p>
+      <p id="end-text"></p>
+      <div id="end-stats" class="stats"></div>
+      <button id="btn-again" class="btn-primary">Build another bridge →</button>
+    </div>
+  </section>
+
+  <section id="meters" aria-label="Progress">
+    <div class="meter-wrap">
+      <span id="meter-spans" class="meter">36 spans to the lighthouse</span>
+      <div class="meter-bar"><div id="meter-fill"></div></div>
+    </div>
+    <span id="meter-gust" class="meter">First gust after plank 4</span>
+    <span id="meter-budget" class="meter">Tiles left: 62</span>
+    <span id="meter-cracks" class="meter">Bridge sound</span>
+  </section>
+
+  <section id="play">
+    <div id="word-slots" aria-label="Your current word"></div>
+    <p id="preview" aria-live="polite"><span class="preview-idle">Build a word from the rack — every letter is a span of bridge.</span></p>
+    <div id="rack" role="group" aria-label="Letter rack"></div>
+    <div id="actions">
+      <button id="btn-lay" class="btn-primary" aria-label="Lay this word as a plank">Lay plank ⏎</button>
+      <button id="btn-clear" aria-label="Clear the current word">Clear</button>
+      <button id="btn-shuffle" aria-label="Shuffle the rack">Shuffle</button>
+      <button id="btn-hint" aria-label="Show a playable word">Hint</button>
+      <button id="btn-swap" aria-label="Swap the whole rack for fresh tiles"><span id="swap-label">Swap rack (−4 tiles)</span></button>
+    </div>
+    <p id="message" class="message" aria-live="polite"></p>
+    <p id="rules-strip">Word length = spans · letter values = strength · gust every 4th plank cracks strength &lt; 9 · every rack hides one good word · 70 tiles total</p>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
